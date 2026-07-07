@@ -36,6 +36,20 @@ public class LinkCompat {
                 Commands.literal("clsc")
                         .requires(source -> source.hasPermission(2))
 
+                        .then(Commands.literal("help")
+                                .executes(ctx -> {
+                                    ctx.getSource().sendSuccess(() -> Component.literal("=== Create Schematic Link Compatibility ==="), false);
+                                    ctx.getSource().sendSuccess(() -> Component.literal("/clsc help - Shows this help message."), false);
+                                    ctx.getSource().sendSuccess(() -> Component.literal("/clsc save <name> <pos1> <pos2>"), false);
+                                    ctx.getSource().sendSuccess(() -> Component.literal("Saves block entity/link data inside the selected area."), false);
+                                    ctx.getSource().sendSuccess(() -> Component.literal("Example: /clsc save ship1 100 64 200 180 95 260"), false);
+                                    ctx.getSource().sendSuccess(() -> Component.literal("/clsc restore <name> <new_origin>"), false);
+                                    ctx.getSource().sendSuccess(() -> Component.literal("Restores saved data after pasting the schematic."), false);
+                                    ctx.getSource().sendSuccess(() -> Component.literal("new_origin = the lowest X/Y/Z corner of the pasted ship."), false);
+                                    ctx.getSource().sendSuccess(() -> Component.literal("Example: /clsc restore ship1 500 70 -120"), false);
+                                    return 1;
+                                }))
+
                         .then(Commands.literal("save")
                                 .then(Commands.argument("name", StringArgumentType.word())
                                         .then(Commands.argument("pos1", BlockPosArgument.blockPos())
